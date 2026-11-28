@@ -39,6 +39,10 @@ MAGAZINE Y는 매거진 콘셉트를 기반으로 제작한 포트폴리오 웹�
 * KI ENTERTAINMENT (Website Redesign)
 * MOOD BITE (E-Commerce Project)
 
+
+### MARKETING
+
+* 낮의 한 겹 — 에뛰드 진저슈가 립 세럼 캠페인 포트폴리오 (`marketing/index.html`)
 ### ARCHIVE
 
 추가 디자인 작업물 아카이브

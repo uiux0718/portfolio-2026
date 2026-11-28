@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>낮의 한 겹 — 에뛰드 진저슈가 립 세럼 · YEJI Studio</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --ink: #2A211C;
+    --muted: #6E5E57;
+    --line: #E7D9D1;
+    --cream: #F6EFE8;
+    --paper: #FBF7F3;
+    --rose: #C56B73;
+    --rose-deep: #9A4E56;
+    --oat: #8C5E45;
+    --white: #fff;
+    --shadow: 0 18px 50px rgba(42,33,28,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Pretendard, "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+  img, video { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 7vw;
+    background: rgba(251,247,243,.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(231,217,209,.8);
+  }
+  .brand { font-weight: 800; letter-spacing: .14em; font-size: 13px; }
+  .brand span { color: var(--rose-deep); }
+  .nav a { margin-left: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .nav a:hover { color: var(--ink); }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    min-height: calc(100vh - 58px);
+    background: var(--cream);
+  }
+  .hero-copy { padding: 72px 7vw 64px; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { letter-spacing: .2em; font-size: 12px; font-weight: 800; color: var(--rose-deep); }
+  h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    margin: 18px 0 16px;
+  }
+  .lede { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .meta i, .chip {
+    font-style: normal;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    border: 0; cursor: pointer;
+    background: var(--ink); color: #fff;
+    border-radius: 999px; padding: 13px 18px;
+    font-weight: 700; font-size: 14px;
+    font-family: inherit;
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .hero-visual { position: relative; min-height: 520px; overflow: hidden; }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; position: absolute; inset: 0; }
+  .hero-cap {
+    position: absolute; left: 24px; bottom: 24px;
+    background: rgba(255,255,255,.88);
+    border-radius: 16px; padding: 14px 16px;
+    font-size: 13px; font-weight: 700; max-width: 260px;
+  }
+  section { padding: 84px 7vw; }
+  .sec-kicker { letter-spacing: .18em; font-size: 12px; font-weight: 800; color: var(--rose-deep); }
+  h2 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.25; margin: 10px 0 14px; }
+  .sec-lead { color: var(--muted); max-width: 680px; margin-bottom: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+  }
+  .card b { display: block; font-size: 18px; margin: 8px 0 6px; letter-spacing: -0.02em; }
+  .card p, .note { color: var(--muted); margin: 0; font-size: 14.5px; }
+  .n { font-size: 12px; font-weight: 800; color: var(--rose); letter-spacing: .12em; }
+  .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .work {
+    background: #fff; border-radius: 18px; padding: 18px; border: 1px solid var(--line);
+  }
+  .work strong { display: block; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .08em; color: var(--muted); background: #F8F1EC; }
+  tr.me td { background: #FBF3F1; font-weight: 700; }
+  .viewer { display: grid; grid-template-columns: 420px 1fr; gap: 28px; align-items: start; }
+  .stage {
+    background: #EFE6DE; border-radius: 28px; padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .stage img { width: 100%; border-radius: 16px; }
+  .stage-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .thumbs button {
+    border: 2px solid transparent; padding: 0; background: none; border-radius: 12px; cursor: pointer; overflow: hidden;
+  }
+  .thumbs button.on { border-color: var(--rose); }
+  .thumbs img { width: 100%; border-radius: 10px; }
+  .cap h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.03em; }
+  .shorts { display: grid; grid-template-columns: 340px 1fr; gap: 36px; align-items: center; }
+  .phone {
+    background: #1c1714; border-radius: 36px; padding: 12px; box-shadow: var(--shadow);
+  }
+  .phone video { width: 100%; border-radius: 26px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
+  .script { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 8px 18px; }
+  .script div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .script div:last-child { border-bottom: 0; }
+  .script b { color: var(--rose-deep); font-size: 12px; letter-spacing: .04em; }
+  .story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .story figure { margin: 0; }
+  .story img { border-radius: 14px; border: 1px solid var(--line); }
+  .story figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .wide { border-radius: 22px; width: 100%; border: 1px solid var(--line); }
+  footer {
+    padding: 28px 7vw 40px; color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .lb {
+    position: fixed; inset: 0; background: rgba(28,23,20,.82);
+    display: none; align-items: center; justify-content: center; z-index: 40; padding: 24px;
+  }
+  .lb.on { display: flex; }
+  .lb img { max-height: 88vh; border-radius: 12px; }
+  @media (max-width: 980px) {
+    .hero, .grid-3, .grid-2, .viewer, .shorts, .works, .story { grid-template-columns: 1fr; }
+    .nav a:not(.brand) { display: none; }
+    .hero-visual { min-height: 420px; }
+    section { padding: 56px 22px; }
+    .nav, .hero-copy, footer { padding-left: 22px; padding-right: 22px; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="../index.html#marketing">← YEJI STUDIO <span>· 마케팅</span></a>
+  <div>
+    <a href="#works">작품</a>
+    <a href="#insight">전략</a>
+    <a href="#cards">카드뉴스</a>
+    <a href="#shorts">쇼츠</a>
+    <a href="#long">롱폼</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">ETUDE · CAMPAIGN PORTFOLIO · 2026.09</div>
+    <h1>립밤 다음에<br>혈색까지,<br>낮의 한 겹.</h1>
+    <p class="lede">에뛰드 진저슈가 립 세럼의 타켓을 10대 발색 놀이에서 20대 출근 3분으로 옮긴 콘텐츠 포트폴리오. 카드뉴스 8장, 쇼츠 썸네일, 31초 쇼츠, 롱폼 오프너까지 한 세트로 제안합니다.</p>
+    <div class="meta">
+      <i>제품 13g · 14,000원</i>
+      <i>히어로 06 오트 브라운</i>
+      <i>조효진 공동개발</i>
+      <i>시안 · 공식 광고 아님</i>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#cards">카드뉴스 보기</a>
+      <a class="btn ghost" href="#shorts">31초 쇼츠 재생</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="assets/ui/lifestyle.jpg" alt="아침 빛에서 립 세럼을 바르는 장면" />
+    <div class="hero-cap">거울 앞 3분. 맨입술에 가까운 데일리.</div>
+  </div>
+</header>
+
+<section id="works">
+  <div class="sec-kicker">INCLUDED</div>
+  <h2>이 포트폴리오에 들어간 것</h2>
+  <p class="sec-lead">요청 최소 구성인 카드뉴스 1세트, 썸네일 1, 1분 이하 쇼츠를 채우고, 롱폼은 오프너와 스토리보드·스크립트 구조로 넣었습니다.</p>
+  <div class="works">
+    <div class="work"><div class="n">01</div><strong>카드뉴스 8장</strong><p class="note">1080×1350. 문제 → 포지션 → 제품 → 호수 → 타켓 → 클로즈.</p></div>
+    <div class="work"><div class="n">02</div><strong>쇼츠 썸네일</strong><p class="note">1080×1920. 훅 카피 “입술만 어제 것?”</p></div>
+    <div class="work"><div class="n">03</div><strong>쇼츠 31초</strong><p class="note">9:16. 내레이션과 장면이 같은 문장으로 맞음.</p></div>
+    <div class="work"><div class="n">04</div><strong>롱폼 오프너</strong><p class="note">1920×1080. 3분 설명형 영상의 첫 장면과 구성안.</p></div>
+  </div>
+</section>
+
+<section id="brief" style="background:#F6EFE8;">
+  <div class="grid-2">
+    <div>
+      <div class="sec-kicker">BRIEF</div>
+      <h2>틴트 색 싸움이 아니라, 아침에 입술에 무엇을 바르느냐.</h2>
+      <p class="sec-lead">조사 범위는 국내 중저가 립케어·색조. 비교 축은 롬앤 멜팅밤, 페리페라 잉크 글로이, 라네즈 립 슬리핑 마스크. 진저슈가가 이미 가진 밤·마스크 고객을 낮으로 끌어오는 게 과제입니다.</p>
+      <div class="card">
+        <div class="n">한 줄 재정의</div>
+        <b>진저슈가를 아는 20대, 출근 전 3분, 립밤과 틴트를 동시에 찾기 싫은 사람.</b>
+        <p>이길 자리는 롬앤의 색도, 라네즈의 밤도 아닙니다. 낮의 한 겹.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="n">SPEAKING RULE</div>
+      <b>뒤끝 구어체. 공주 메이크업은 빼기.</b>
+      <p>말할 문장: “립밤 다음에 혈색까지, 한 겹.”<br>말하지 않을 것: 미검증 효능, 할인율, 피드 트렌드명을 에뛰드가 만든 것처럼 쓰기.<br>검색어는 ‘립세럼’보다 ‘촉촉한 컬러 립’에 가깝게.</p>
+    </div>
+  </div>
+</section>
+
+<section id="insight">
+  <div class="sec-kicker">INSIGHT</div>
+  <h2>타켓을 옮긴 다섯 가지</h2>
+  <p class="sec-lead">시장조사 보고서의 인사이트를 콘텐츠 판단으로 다시 썼습니다. 각 카드가 이 중 하나를 맡습니다.</p>
+  <div class="grid-3">
+    <article class="card"><div class="n">01</div><b>케어+컬러가 기본값</b><p>틴트만, 마스크만 사던 동선이 낮아지고 낮에 바르는 한 겹으로 붙습니다.</p></article>
+    <article class="card"><div class="n">02</div><b>시간이 혜택보다 비쌈</b><p>20대 아침이 3분으로 줄었습니다. 틴트를 포기하는 이유는 건조가 아니라 시계입니다.</p></article>
+    <article class="card"><div class="n">03</div><b>가을 색은 웜 뉴트럴</b><p>선명한 발색 놀이에서 분리하고, 06 오트 브라운을 출근·약속 호수로 둡니다.</p></article>
+    <article class="card"><div class="n">04</div><b>검색·신뢰·가격이 갈림</b><p>검색은 롬앤, 신뢰는 라네즈, 가격은 페리페라. 락인은 신규 사냥꾼이 아니라 기존 진저슈가 고객.</p></article>
+    <article class="card"><div class="n">05</div><b>얇은 한 겹이 설득</b><p>글로시만, 블러만 하던 피드가 얇게 바른 하이브리드로 이동합니다. 톤은 거울 앞 3분.</p></article>
+    <article class="card" style="background:#2A211C;color:#FBF6F1;border:0;"><div class="n" style="color:#E7B2A8;">LINE</div><b>립밤 다음에 혈색까지, 한 겹.</b><p style="color:#E7D7CF;">틴트처럼도, 마스크처럼도 팔지 말 것.</p></article>
+  </div>
+</section>
+
+<section id="position" style="background:#F6EFE8;">
+  <div class="sec-kicker">POSITION</div>
+  <h2>A·B·C 옆에서 비는 칸</h2>
+  <p class="sec-lead">경쟁을 깎지 않고, 맡지 않는 말을 분명히 했습니다.</p>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>롬앤</th><th>페리페라</th><th>라네즈 LSM</th><th>에뛰드 립 세럼</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>한 줄</td><td>20대 립 컬러의 정답</td><td>장난치는 발색</td><td>밤사이 립케어 표준</td><td>고보습 + 데일리 컬러 한 겹</td></tr>
+      <tr><td>사는 이유</td><td>예쁜 색</td><td>싸게 색 놀이</td><td>건조·각질</td><td>시간 없는 아침</td></tr>
+      <tr><td>가격대</td><td>중저가 색조</td><td>저가 색조</td><td>중가 케어</td><td>중저가 케어+컬러</td></tr>
+      <tr><td>안 되는 것</td><td>케어 본진 아님</td><td>보습 신뢰 약함</td><td>낮 혈색 없음</td><td>컬러 권위·검색 볼륨</td></tr>
+      <tr class="me"><td>말할 문장</td><td>이번 시즌 컬러는 이거야.</td><td>이거 바르면 귀여워져.</td><td>자기 전에 이거.</td><td>립밤 다음에 혈색까지, 한 겹.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="cards">
+  <div class="sec-kicker">CARD NEWS · 8</div>
+  <h2>얼굴은 했는데, 입술만 어제 것.</h2>
+  <p class="sec-lead">인스타 캐러셀 시안. 번호를 누르면 장이 바뀌고, 큰 이미지를 누르면 원본 크기로 봅니다.</p>
+  <div class="viewer">
+    <div>
+      <div class="stage">
+        <img id="cardMain" src="assets/cards/card-01.png" alt="카드뉴스 1장" />
+        <div class="stage-nav">
+          <button class="btn ghost" id="prev" type="button">이전</button>
+          <span id="cardLabel" style="font-weight:700;font-size:13px;color:#6E5E57;">01 / 08</span>
+          <button class="btn" id="next" type="button">다음</button>
+        </div>
+      </div>
+    </div>
+    <div class="cap">
+      <h3 id="cardTitle">커버 · 출근 전 3분</h3>
+      <p class="sec-lead" id="cardBody">훅은 성분도, 할인율도 아닙니다. 아침 루틴에서 빠지는 입술.</p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="shorts" style="background:#F6EFE8;">
+  <div class="sec-kicker">SHORTS · 31s</div>
+  <h2>소리 꺼도 문장이 남게.</h2>
+  <p class="sec-lead">15~30초 권장에 맞춰 31초. 장면 카피와 내레이션이 같은 박자입니다. 썸네일 훅은 “입술만 어제 것?”</p>
+  <div class="shorts">
+    <div class="phone">
+      <video controls playsinline poster="assets/ui/thumbnail.png" src="assets/ginger-sugar-shorts.mp4"></video>
+    </div>
+    <div>
+      <img src="assets/ui/thumbnail.png" alt="쇼츠 썸네일" style="width:220px;border-radius:18px;border:1px solid var(--line);margin-bottom:18px;" />
+      <div class="script">
+        <div><b>0:00</b><span>출근 삼 분 전. 얼굴은 했는데, 입술만 어제 거예요.</span></div>
+        <div><b>0:04</b><span>포기한 이유, 건조해서가 아니에요. 시계예요.</span></div>
+        <div><b>0:09</b><span>보습 다음에 혈색까지, 낮의 한 겹으로 끝냅니다.</span></div>
+        <div><b>0:14</b><span>틴트처럼 색 자랑 안 해도, 마스크처럼 밤만 기다리지 않아도.</span></div>
+        <div><b>0:20</b><span>육 호, 오트 브라운. 출근이랑 약속의 웜 뉴트럴.</span></div>
+        <div><b>0:25</b><span>거울 앞 삼 분. 맨입술에 가까운 데일리. 에뛰드 진저슈가 립 세럼.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="long">
+  <div class="sec-kicker">LONG-FORM</div>
+  <h2>3분 설명형의 첫 장면과 뼈대.</h2>
+  <p class="sec-lead">쇼츠가 시계를 말하면, 롱폼은 왜 이 자리인지를 말합니다. 아래는 유튜브·브랜드 필름용 오프너와 6컷 스토리보드입니다.</p>
+  <img class="wide" src="assets/ui/longform-opener.png" alt="롱폼 오프너 키비주얼" />
+  <div class="story" style="margin-top:18px;">
+    <figure><img src="assets/frames/frame-01.png" alt=""><figcaption>01 훅</figcaption></figure>
+    <figure><img src="assets/frames/frame-02.png" alt=""><figcaption>02 시계</figcaption></figure>
+    <figure><img src="assets/frames/frame-03.png" alt=""><figcaption>03 한 겹</figcaption></figure>
+    <figure><img src="assets/frames/frame-04.png" alt=""><figcaption>04 아닌 것</figcaption></figure>
+    <figure><img src="assets/frames/frame-05.png" alt=""><figcaption>05 06호</figcaption></figure>
+    <figure><img src="assets/frames/frame-06.png" alt=""><figcaption>06 데일리</figcaption></figure>
+  </div>
+  <div class="grid-2" style="margin-top:28px;">
+    <div class="card">
+      <div class="n">3분 구성</div>
+      <b>문제 40초 → 카테고리 40초 → 제품 50초 → 호수 30초 → 사용 20초</b>
+      <p>0:00 출근 가방과 시계. 0:40 롬앤은 색, 라네즈는 밤, 비는 낮. 1:20 조효진 공동개발, 플랫 메가 팁, 13g. 2:10 06 오트 브라운을 맨입술에 가깝게. 2:40 낮 세럼, 밤 마스크는 세트 언급만. 효능 단정은 넣지 않음.</p>
+    </div>
+    <div class="card">
+      <div class="n">CTA</div>
+      <b>기존 진저슈가 고객에게 낮을 하나 더.</b>
+      <p>신규 틴트 사냥이 아닙니다. 마스크·립밤을 이미 쓰는 사람에게 “아침은 이 한 겹”이라고 닫습니다. 썸네일 카피 후보: 입술만 어제 것? / 립밤 다음이 없나요 / 출근 3분의 혈색.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#2A211C;color:#FBF6F1;">
+  <div class="sec-kicker" style="color:#E7B2A8;">NOTE</div>
+  <h2 style="color:#fff;">시안으로 쓰는 경계</h2>
+  <p class="sec-lead" style="color:#E7D7CF;">본 페이지는 YEJI Studio의 캠페인 스터디입니다. 에뛰드 공식 광고·상세페이지가 아니며, 가격 14,000원·13g·7컬러·조효진 공동개발·플랫 메가 팁은 공개 제품 정보 기준입니다. 미검증 효능과 할인율은 넣지 않았고, 피드에서 보이는 웜 뉴트럴 흐름을 브랜드가 만든 트렌드명처럼 쓰지 않았습니다.</p>
+</section>
+
+<footer>
+  <div>YEJI Studio · 에뛰드 진저슈가 립 세럼 타켓 재정의 · 2026.09.30</div>
+  <div>카드뉴스 8 · 썸네일 1 · 쇼츠 31초 · 롱폼 오프너</div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbImg" alt="" /></div>
+
+<script>
+const cards = [
+  ["assets/cards/card-01.png", "커버 · 출근 전 3분", "훅은 성분도 할인율도 아닙니다. 아침 루틴에서 빠지는 입술."],
+  ["assets/cards/card-02.png", "시계가 이유", "건조 케어 소구 대신, 두 단계를 한 겹으로 줄이는 이유."],
+  ["assets/cards/card-03.png", "카테고리가 붙는 중", "케어만, 컬러만 사던 동선이 낮의 하이브리드로 이동합니다."],
+  ["assets/cards/card-04.png", "비는 칸", "롬앤의 색, 페리페라의 놀이, 라네즈의 밤 옆에 낮의 한 겹."],
+  ["assets/cards/card-05.png", "제품 사실", "13g, 7컬러, 14,000원, 플랫 메가 팁, 조효진 공동개발. 효능 단정 없음."],
+  ["assets/cards/card-06.png", "06 오트 브라운", "출근·약속용 웜 뉴트럴. 10대 발색 놀이와 분리."],
+  ["assets/cards/card-07.png", "재정의한 사람", "진저슈가를 아는 20대. 락인은 기존 고객."],
+  ["assets/cards/card-08.png", "클로즈", "립밤 다음에 혈색까지, 한 겹. 거울 앞 3분."]
+];
+let i = 0;
+const main = document.getElementById("cardMain");
+const title = document.getElementById("cardTitle");
+const body = document.getElementById("cardBody");
+const label = document.getElementById("cardLabel");
+const thumbs = document.getElementById("thumbs");
+function render() {
+  main.src = cards[i][0];
+  main.alt = cards[i][1];
+  title.textContent = cards[i][1];
+  body.textContent = cards[i][2];
+  label.textContent = String(i+1).padStart(2,"0") + " / 08";
+  [...thumbs.children].forEach((b, idx) => b.classList.toggle("on", idx === i));
+}
+cards.forEach((c, idx) => {
+  const b = document.createElement("button");
+  b.innerHTML = `<img src="${c[0]}" alt="">`;
+  b.onclick = () => { i = idx; render(); };
+  thumbs.appendChild(b);
+});
+document.getElementById("prev").onclick = () => { i = (i + 7) % 8; render(); };
+document.getElementById("next").onclick = () => { i = (i + 1) % 8; render(); };
+main.onclick = () => { document.getElementById("lbImg").src = cards[i][0]; document.getElementById("lb").classList.add("on"); };
+document.getElementById("lb").onclick = () => document.getElementById("lb").classList.remove("on");
+render();
+</script>
+</body>
+</html>
